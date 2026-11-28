@@ -1,6 +1,18 @@
 #!/usr/bin/env python3
-# Deps: pip install instagrapi
-"""List Instagram users who do not follow you back (optionally unfollow them)."""
+"""List Instagram users who do not follow you back (optionally unfollow them).
+
+Setup with uv:
+    uv venv .venv-ig
+    uv pip install --python .venv-ig/bin/python instagrapi
+
+Run from the directory containing this script:
+    .venv-ig/bin/python ig_un.py 'SESSIONID'                 # list only
+    .venv-ig/bin/python ig_un.py 'SESSIONID' --unfollow      # confirm one by one
+    .venv-ig/bin/python ig_un.py 'SESSIONID' --unfollow-all  # no prompts
+
+To keep the session ID out of shell history, export IG_SESSIONID='SESSIONID'
+and omit the positional argument.
+"""
 
 import argparse
 import os
